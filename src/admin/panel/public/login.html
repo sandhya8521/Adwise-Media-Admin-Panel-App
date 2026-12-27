@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Sign in - AdWise Media admin</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/admin/login.css">
+  <script src="/admin/login.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="logo" aria-hidden="true">AW</span>
+      <div><b>AdWise Media</b><small>Campaign Intelligence</small></div>
+    </div>
+    <span class="secure"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>Secure Admin Portal</span>
+  </header>
+  <main>
+    <section class="intro">
+      <div>
+        <p class="pill">Advertising Management Platform</p>
+        <h2>Smarter Ads.<br><span>Better Growth.</span></h2>
+        <p class="about">Welcome to the AdWise Media command center. Take control of customer accounts, payments and advertising budgets through one centralized administration platform.</p>
+        <div class="features">
+          <div class="violet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg><h3>Payments</h3><p>See paid orders and what still needs work.</p></div>
+          <div class="cyan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7V5a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V6M17 14h.01"/></svg><h3>Budget Allocation</h3><p>Control budgets and track allocations.</p></div>
+          <div class="blue"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><h3>Customer Management</h3><p>Access customer and account information.</p></div>
+          <div class="green"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg><h3>Plans &amp; Prices</h3><p>Manage the plans and packages in the app.</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="panel">
+      <div>
+        <span class="lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+        <p class="kicker">Administrator Access</p>
+        <h1>Welcome Back<span>.</span></h1>
+        <p class="about">Sign in to access your administration workspace and manage your platform.</p>
+        <form id="login" method="post">
+          <p id="error" role="alert" hidden></p>
+          <label for="username">Administrator Username</label>
+          <div class="input">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/></svg>
+            <input id="username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Enter your username" required autofocus>
+          </div>
+          <label for="password">Password</label>
+          <div class="input">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+            <button id="show" type="button" aria-pressed="false" aria-label="Show password">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="m4 4 16 16"/></svg>
+            </button>
+          </div>
+          <button id="submit">Sign In to Admin Dashboard</button>
+        </form>
+        <p class="foot">Authorized access for AdWise Media administrators only.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
