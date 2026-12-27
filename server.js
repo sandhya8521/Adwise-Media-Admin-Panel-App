@@ -5,34 +5,34 @@ import express from "express";
 import cors from "cors";
 import helmet from "helmet";
 import rateLimit from "express-rate-limit";
-import { setSocketInstance } from "./src/config/Socket.js"
+import { setSocketInstance } from "./src/config/Socket.js";
 import { Server } from "socket.io";
 import http from "http";
 
 // Users backend file import Here
 import authRoutes from "./src/routes/authRoutes.js";
 import dashboardRoutes from "./src/routes/dashboardRoutes.js";
-import facebookRoutes from "./src/routes/facebookIntegrationRoutes.js"; 
+import facebookRoutes from "./src/routes/facebookIntegrationRoutes.js";
 import { verifyToken } from "./src/middlewares/authMiddleware.js";
-import planRoutes from "./src/routes/planRoutes.js"
-import paymentRoutes from './src/routes/paymentRoutes.js'
-import formsRoutes from "./src/routes/formsRoutes.js"
-import metaRoutes from "./src/routes/MetaRoutes.js"
+import planRoutes from "./src/routes/planRoutes.js";
+import paymentRoutes from "./src/routes/paymentRoutes.js";
+import formsRoutes from "./src/routes/formsRoutes.js";
+import metaRoutes from "./src/routes/MetaRoutes.js";
 import campaignRoutes from "./src/routes/CampaignRoutes.js";
-import cron from "node-cron"; 
-import runCampaignSyncJob from "./src/jobs/SyncCampaignsJob.js"; 
-import {startPendingCampaignRepairWorker,} from "./src/services/ProcessMetaLead.js"
-import { startWebhookWorker } from "./src/workers/WebhookWorker.js"
-import adminRoutes from "./src/routes/admin.routes.js" // for backfileMetaLeads.js
-import userRoutes from "./src/routes/userRoutes.js"
-import businessRoutes from "./src/routes/businessRoutes.js"
-import designTemplateRoutes from "./src/routes/designTemplateRoutes.js"
-import designRequestRoutes from "./src/routes/designRequestRoutes.js"
+import cron from "node-cron";
+import runCampaignSyncJob from "./src/jobs/SyncCampaignsJob.js";
+import { startPendingCampaignRepairWorker } from "./src/services/ProcessMetaLead.js";
+import { startWebhookWorker } from "./src/workers/WebhookWorker.js";
+import adminRoutes from "./src/routes/admin.routes.js"; // for backfileMetaLeads.js
+import userRoutes from "./src/routes/userRoutes.js";
+import businessRoutes from "./src/routes/businessRoutes.js";
+import designTemplateRoutes from "./src/routes/designTemplateRoutes.js";
+import designRequestRoutes from "./src/routes/designRequestRoutes.js";
 
-// Admin backend File Import Here 
+// Admin backend File Import Here
 
-import budgetAllocationRoutes from "./src/admin/budgetAllocation/route.js"
-import adminPanel from "./src/admin/panel/route.js"
+import budgetAllocationRoutes from "./src/admin/budgetAllocation/route.js";
+import adminPanel from "./src/admin/panel/route.js";
 
 const app = express();
 
@@ -73,11 +73,11 @@ app.use(
           "https://*.google-analytics.com",
           "https://*.doubleclick.net",
           "https://*.google.com",
-          "https://*.google.co.in",   // ✅ ADD THIS
+          "https://*.google.co.in", // ✅ ADD THIS
           "https://www.googleadservices.com", // ✅ ADD THIS
           "blob:",
           "ws://localhost:*",
-          "wss://*.facebook.com:*"
+          "wss://*.facebook.com:*",
         ],
       },
     },
@@ -88,7 +88,7 @@ app.use(
       maxAge: 15552000,
       includeSubDomains: true,
     },
-  })
+  }),
 );
 
 // 🔒 Rate limiting — brute-force and basic DDoS/abuse mitigation.
@@ -100,7 +100,10 @@ app.use(
 const standardLimiterOpts = {
   standardHeaders: true,
   legacyHeaders: false,
-  message: { success: false, message: "Too many requests. Please try again later." },
+  message: {
+    success: false,
+    message: "Too many requests. Please try again later.",
+  },
 };
 
 // Generous global ceiling on every request.
@@ -131,7 +134,7 @@ app.use("/admin", adminPanel);
 
 app.use(globalLimiter);
 
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT || 5001;
 const FRONTEND_URL = process.env.FRONTEND_URL || "http://localhost:5173";
 
 // 🔹 Middleware
@@ -143,7 +146,7 @@ app.use(
     verify: (req, res, buf) => {
       req.rawBody = buf;
     },
-  })
+  }),
 );
 app.use(express.urlencoded({ extended: true, limit: "1mb" }));
 
@@ -153,7 +156,7 @@ const allowedOrigins = [
   "http://localhost:5174",
   "http://localhost:3000",
   "https://adwisemedia.in",
-  FRONTEND_URL
+  FRONTEND_URL,
 ];
 
 app.use(
@@ -185,14 +188,7 @@ app.use(
 
     credentials: true,
 
-    methods: [
-      "GET",
-      "POST",
-      "PUT",
-      "PATCH",
-      "DELETE",
-      "OPTIONS",
-    ],
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
 
     allowedHeaders: [
       "Content-Type",
@@ -202,10 +198,8 @@ app.use(
     ],
 
     optionsSuccessStatus: 204,
-  })
+  }),
 );
-
-
 
 // 🔹 Health check route (ADD THIS - IMPORTANT FOR AWS ALB)
 app.get("/", (req, res) => {
@@ -227,7 +221,7 @@ console.log("🚀 META ROUTES ABOUT TO MOUNT");
 app.use("/api/meta", metaRoutes);
 console.log("🚀 META ROUTES MOUNTED");
 
-// Campaign Route Add 
+// Campaign Route Add
 
 app.use("/api/campaigns", campaignRoutes);
 
@@ -261,7 +255,7 @@ app.use("/api/design-requests", designRequestRoutes);
 // 🔹 Dashboard routes (protected)
 app.use("/dashboard", verifyToken, dashboardRoutes);
 
-// Admin Route section congfiure Here 
+// Admin Route section congfiure Here
 
 app.use("/api/admin", budgetAllocationRoutes);
 
@@ -288,7 +282,6 @@ app.use((err, req, res, next) => {
 });
 
 // add extra line in server.js file for meta intergration
-
 
 const server = http.createServer(app);
 
@@ -323,7 +316,7 @@ io.on("connection", (socket) => {
 
 // add extra line for cron job
 let isCampaignSyncRunning = false;
-//end 
+//end
 
 /*
 =========================================
@@ -332,82 +325,59 @@ Every 5 Minutes
 =========================================
 */
 
-cron.schedule(
-  "*/5 * * * *",
-  async () => {
-    if (isCampaignSyncRunning) {
-      console.log(
-        "CAMPAIGN SYNC ALREADY RUNNING - SKIPPED"
-      );
-
-      return;
-    }
-
-    isCampaignSyncRunning = true;
-
-    console.log(
-      "STARTING META CAMPAIGN CRON"
-    );
-
-    try {
-      await runCampaignSyncJob();
-
-      console.log(
-        "META CAMPAIGN CRON COMPLETED"
-      );
-    } catch (error) {
-      console.error(
-        "META CAMPAIGN CRON FAILED:",
-        error.message
-      );
-    } finally {
-      isCampaignSyncRunning = false;
-    }
-  }
-);
-
-// end campgaign related cron job setup
-
-
-
-// 🔹 Start server // remove app to server
-server.listen(PORT, "0.0.0.0", () => {
-  console.log(`Server running on port ${PORT}`);
-  console.log(`Allowed origins:`, allowedOrigins);
-
-  // add extra line of code for campaign related code 
-
-  setTimeout(async () => {
+cron.schedule("*/5 * * * *", async () => {
   if (isCampaignSyncRunning) {
-    console.log(
-      "INITIAL CAMPAIGN SYNC SKIPPED - ALREADY RUNNING"
-    );
+    console.log("CAMPAIGN SYNC ALREADY RUNNING - SKIPPED");
 
     return;
   }
 
   isCampaignSyncRunning = true;
 
-  try {
-    console.log(
-      "INITIAL CAMPAIGN SYNC START"
-    );
+  console.log("STARTING META CAMPAIGN CRON");
 
+  try {
     await runCampaignSyncJob();
 
-    console.log(
-      "INITIAL CAMPAIGN SYNC COMPLETE"
-    );
+    console.log("META CAMPAIGN CRON COMPLETED");
   } catch (error) {
-    console.error(
-      "INITIAL CAMPAIGN SYNC FAILED:",
-      error.message
-    );
+    console.error("META CAMPAIGN CRON FAILED:", error.message);
   } finally {
     isCampaignSyncRunning = false;
   }
-}, 30000);
-// ✅ START BACKGROUND REPAIR WORKER
+});
+
+// end campgaign related cron job setup
+
+// 🔹 Start server // remove app to server
+server.listen(PORT, "0.0.0.0", () => {
+  console.log(`Server running on port ${PORT}`);
+  console.log(`Allowed origins:`, allowedOrigins);
+
+  // add extra line of code for campaign related code
+
+  setTimeout(async () => {
+    if (isCampaignSyncRunning) {
+      console.log("INITIAL CAMPAIGN SYNC SKIPPED - ALREADY RUNNING");
+
+      return;
+    }
+
+    isCampaignSyncRunning = true;
+
+    try {
+      console.log("INITIAL CAMPAIGN SYNC START");
+
+      await runCampaignSyncJob();
+
+      console.log("INITIAL CAMPAIGN SYNC COMPLETE");
+    } catch (error) {
+      console.error("INITIAL CAMPAIGN SYNC FAILED:", error.message);
+    } finally {
+      isCampaignSyncRunning = false;
+    }
+  }, 30000);
+  // ✅ START BACKGROUND REPAIR WORKER
   startPendingCampaignRepairWorker();
   // ✅ START WEBHOOK QUEUE WORKER (consumes meta-webhooks jobs queued by receiveWebhook)
   startWebhookWorker();
